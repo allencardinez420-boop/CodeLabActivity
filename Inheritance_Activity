@@ -1,0 +1,102 @@
+# Single Inheritance
+class AnimalSingle:
+    def speak(self):
+        return "Some sound"
+
+class DogSingle(AnimalSingle):
+    def speak(self):
+        return "Woof"
+
+# Multiple Inheritance
+class Vehicle:
+    def __init__(self):
+        self.wheels = 4
+
+class Engine:
+    def __init__(self):
+        self.power = 100
+
+class Car(Vehicle, Engine):
+    def __init__(self):
+        Vehicle.__init__(self)
+        Engine.__init__(self)
+    
+    def drive(self):
+        return f"Car with {self.wheels} wheels and {self.power} power"
+
+# Multilevel Inheritance
+class Animal:
+    def eat(self):
+        return "Eating"
+
+class Mammal(Animal):
+    def breathe(self):
+        return "Breathing"
+
+class Dog(Mammal):
+    def bark(self):
+        return "Barking"
+
+# Hierarchical Inheritance
+class Shape:
+    def area(self):
+        return 0
+
+class Circle(Shape):
+    def area(self, r):
+        return 3.14 * r * r
+
+class Rectangle(Shape):
+    def area(self, l, w):
+        return l * w
+
+# Hybrid Inheritance (Combining Hierarchical and Multiple)
+class A:
+    def method_a(self):
+        return "A"
+
+class B(A):
+    def method_b(self):
+        return "B"
+
+class C(A):
+    def method_c(self):
+        return "C"
+
+class D(B, C):
+    def method_d(self):
+        return "D"
+
+# Demonstration
+if __name__ == "__main__":
+    # Single Inheritance
+    dog = DogSingle()
+    print("Single Inheritance:")
+    print(f"Dog speaks: {dog.speak()}")
+    
+    # Multiple Inheritance
+    car = Car()
+    print("\nMultiple Inheritance:")
+    print(car.drive())
+    
+    # Multilevel Inheritance
+    dog2 = Dog()
+    print("\nMultilevel Inheritance:")
+    print(f"Dog eats: {dog2.eat()}")
+    print(f"Dog breathes: {dog2.breathe()}")
+    print(f"Dog barks: {dog2.bark()}")
+    
+    # Hierarchical Inheritance
+    circle = Circle()
+    rectangle = Rectangle()
+    print("\nHierarchical Inheritance:")
+    print(f"Circle area (r=5): {circle.area(5)}")
+    print(f"Rectangle area (l=4, w=6): {rectangle.area(4, 6)}")
+    
+    # Hybrid Inheritance
+    d = D()
+    print("\nHybrid Inheritance:")
+    print(f"D method_a: {d.method_a()}")
+    print(f"D method_b: {d.method_b()}")
+    print(f"D method_c: {d.method_c()}")
+    print(f"D method_d: {d.method_d()}")
